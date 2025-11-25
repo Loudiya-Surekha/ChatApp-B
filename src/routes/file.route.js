@@ -22,5 +22,5 @@ router.get("/pdf/:publicId", protectRoute, (req, res) => {
     res.status(500).json({ message: "Failed to generate URL" });
   }
 });
-
+ 
 export default router;

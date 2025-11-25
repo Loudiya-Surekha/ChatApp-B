@@ -35,6 +35,12 @@ const io = new Server(server, {
 // Online users map
 const userSocketMap = {}; // {userId: socketId}
 
+io.use((socket, next) => {
+  const userId = socket.handshake.query.userId;
+  if (!userId) return next(new Error("No userId"));
+  next();
+});
+
 io.on("connection", (socket) => {
     console.log("A user connected", socket.id);
 
